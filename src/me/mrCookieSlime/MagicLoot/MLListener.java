@@ -74,7 +74,7 @@ public class MLListener implements Listener {
 	
 	@EventHandler
 	public void onInteract(PlayerInteractEntityEvent e) {
-		if (e.getRightClicked() instanceof Villager && ((LivingEntity) e.getRightClicked()).getCustomName() != null && ((LivingEntity) e.getRightClicked()).getCustomName().equals("§5§lLost Librarian")) {
+		if (e.getRightClicked() instanceof Villager && ((LivingEntity) e.getRightClicked()).getCustomName() != null && ((LivingEntity) e.getRightClicked()).getCustomName().equals("Â§5Â§lLost Librarian")) {
 			e.setCancelled(true);
 			try {
 				LostLibrarian.openMenu(e.getPlayer());
@@ -91,7 +91,7 @@ public class MLListener implements Listener {
 		if (!causes.contains(e.getCause())) return;
 		if (!e.getEntity().getWorld().getPVP()) return;
 		
-		if (e.getEntity() instanceof Villager && ((LivingEntity) e.getEntity()).getCustomName() != null && ((LivingEntity) e.getEntity()).getCustomName().equals("§5§lLost Librarian")) {
+		if (e.getEntity() instanceof Villager && ((LivingEntity) e.getEntity()).getCustomName() != null && ((LivingEntity) e.getEntity()).getCustomName().equals("Â§5Â§lLost Librarian")) {
 			e.setCancelled(true);
 		}	
 		else {
@@ -188,7 +188,7 @@ public class MLListener implements Listener {
 	
 	@EventHandler(priority=EventPriority.LOWEST)
 	public void onSpawn(CreatureSpawnEvent e) {
-		if (e.getEntityType() == EntityType.ZOMBIE || e.getEntityType() == EntityType.SKELETON || e.getEntityType() == EntityType.PIG_ZOMBIE) {
+		if (e.getEntityType() == EntityType.ZOMBIE || e.getEntityType() == EntityType.SKELETON || e.getEntityType() == EntityType.ZOMBIFIED_PIGLIN) {
 			if (CSCoreLib.randomizer().nextInt(100) < main.cfg.getInt("chances.mobs")) ItemManager.equipEntity(e.getEntity());
 		}
 	}

@@ -13,7 +13,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.CreatureSpawner;
-import org.bukkit.block.Skull;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Villager;
 import org.bukkit.entity.Villager.Profession;
@@ -115,58 +114,64 @@ public class Schematic
     	BlockFace[] bf = {BlockFace.NORTH, BlockFace.NORTH_EAST, BlockFace.EAST, BlockFace.SOUTH_EAST, BlockFace.SOUTH, BlockFace.SOUTH_WEST, BlockFace.WEST, BlockFace.NORTH_WEST};
         short[] blocks = schematic.getBlocks();
         byte[] blockData = schematic.getData();
- 
+
         short length = schematic.getLenght();
         short width = schematic.getWidth();
         short height = schematic.getHeight();
- 
+
         for (RuinHandler handler: main.handlers) {
     		handler.generate(loc.getBlock(), new Location(loc.getWorld(), width - 1 + loc.getX(), height - 1 + loc.getY(), length - 1 + loc.getZ()).getBlock());
     	}
-        
+
         for (int x = 0; x < width; ++x) {
             for (int y = 0; y < height; ++y) {
                 for (int z = 0; z < length; ++z) {
                     int index = y * width * length + z * width + x;
                     Block block = new Location(loc.getWorld(), x + loc.getX(), y + loc.getY(), z + loc.getZ()).getBlock();
-                    Material material = Material.getMaterial(blocks[index]);
-                    if (material != null) {
-                    	
-                    	for (RuinHandler handler: main.handlers) {
-                    		handler.generate(block, material, blockData[index]);
+                    // Legacy numeric IDs were removed from the API; convert via LegacyBlockMapper.
+                    org.bukkit.block.data.BlockData data = LegacyBlockMapper.map(blocks[index], blockData[index]);
+                    Material material = data.getMaterial();
+
+                    for (RuinHandler handler: main.handlers) {
+                    	handler.generate(block, material, blockData[index]);
+                    }
+
+                    if (material == Material.AIR && (block.getType() == Material.WATER || block.getType() == Material.LAVA)) {
+                        continue;
+                    }
+
+                    if (!ordinary && material == Material.EMERALD_BLOCK) {
+                    	block.setType(Material.AIR, false);
+                    	Villager v = (Villager) block.getWorld().spawnEntity(block.getLocation(), EntityType.VILLAGER);
+                    	v.setProfession(Profession.LIBRARIAN);
+                    	v.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 999999999, 255));
+                    	v.addPotionEffect(new PotionEffect(PotionEffectType.JUMP_BOOST, 999999999, -255));
+                    	v.setCustomName("Â§5Â§lLost Librarian");
+                    	v.setCustomNameVisible(true);
+                    	v.setAdult();
+                    	continue;
+                    }
+
+                    block.setBlockData(data, false);
+
+                    if (material == Material.CHEST || material == Material.TRAPPED_CHEST) ItemManager.fillChest(block);
+                    else if (material == Material.SKELETON_SKULL) {
+                    	if (data instanceof org.bukkit.block.data.Rotatable) {
+                    		org.bukkit.block.data.Rotatable rotatable = (org.bukkit.block.data.Rotatable) block.getBlockData();
+                    		rotatable.setRotation(bf[new Random().nextInt(bf.length)]);
+                    		block.setBlockData(rotatable, false);
                     	}
-                    	
-                    	if (!(blocks[index] == 0 && (block.getType() == Material.STATIONARY_WATER || block.getType() == Material.STATIONARY_LAVA))) {
-                    		block.setTypeIdAndData(blocks[index], blockData[index], false);
-                    	}
-                    	if (material == Material.CHEST || material == Material.TRAPPED_CHEST) ItemManager.fillChest(block);
-                    	else if (material == Material.SKULL) {
-                    		Skull skull = (Skull) block.getState();
-                    		skull.setRotation(bf[new Random().nextInt(bf.length)]);
-                    		skull.update();
-                    	}
-                    	else if (material == Material.MOB_SPAWNER) {
-                    		CreatureSpawner spawner = (CreatureSpawner) block.getState();
-                    		spawner.setSpawnedType(MagicLoot.mobs.get(CSCoreLib.randomizer().nextInt(MagicLoot.mobs.size())));
-                    		spawner.update();
-                    	}
-                    	else if (!ordinary && material == Material.EMERALD_BLOCK) {
-                    		block.setTypeIdAndData(0, (byte) 0, false);
-                    		Villager v = (Villager) block.getWorld().spawnEntity(block.getLocation(), EntityType.VILLAGER);
-                    		v.setProfession(Profession.LIBRARIAN);
-                    		v.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 999999999, 255));
-                    		v.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, 999999999, -255));
-                    		v.setCustomName("§5§lLost Librarian");
-                    		v.setCustomNameVisible(true);
-                    		v.setAdult();
-                    		v.setCustomNameVisible(true);
-                    	}
+                    }
+                    else if (material == Material.SPAWNER) {
+                    	CreatureSpawner spawner = (CreatureSpawner) block.getState();
+                    	spawner.setSpawnedType(MagicLoot.mobs.get(CSCoreLib.randomizer().nextInt(MagicLoot.mobs.size())));
+                    	spawner.update();
                     }
                 }
             }
         }
     }
- 
+
     @SuppressWarnings("resource")
 	public static Schematic loadSchematic(File file) throws IOException
     {

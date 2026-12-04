@@ -46,8 +46,6 @@ public class main extends JavaPlugin {
 		if (loader.load()) {
 			PluginUtils utils = new PluginUtils(this);
 			utils.setupConfig();
-			utils.setupMetrics();
-			utils.setupUpdater(74010, getFile());
 			
 			config_items = new Config(new File("plugins/MagicLoot/Items.yml"));
 			config_names = new Config(new File("plugins/MagicLoot/Names.yml"));
@@ -68,12 +66,12 @@ public class main extends JavaPlugin {
 			ItemManager.emeraldenchants = Bukkit.getPluginManager().isPluginEnabled("EmeraldEnchants");
 			
 			if (Bukkit.getPluginManager().isPluginEnabled("Slimefun")) {
-				Category category = new Category(new MenuItem(Material.BOOKSHELF, "§5MagicLoot", 0, "open"));
-				new SlimefunItem(category, new CustomItem(new MaterialData(Material.BOOKSHELF), "§dLost Bookshelf", "", "§rScrambled Parts of an", "§rancient Library..."), "LOST_BOOKSHELF", RecipeType.ENHANCED_CRAFTING_TABLE,
-				new ItemStack[] {new ItemStack(Material.BOOKSHELF), null, new ItemStack(Material.BOOKSHELF), SlimefunItems.MAGIC_LUMP_3, SlimefunItems.MAGICAL_BOOK_COVER, SlimefunItems.MAGIC_LUMP_3, new ItemStack(Material.BOOKSHELF), null, new ItemStack(Material.BOOKSHELF)}, new CustomItem(new CustomItem(new MaterialData(Material.BOOKSHELF), "§dLost Bookshelf", "", "§rScrambled Parts of an", "§rancient Library..."), 2))
+				Category category = new Category(new MenuItem(Material.BOOKSHELF, "Â§5MagicLoot", 0, "open"));
+				new SlimefunItem(category, new CustomItem(new MaterialData(Material.BOOKSHELF), "Â§dLost Bookshelf", "", "Â§rScrambled Parts of an", "Â§rancient Library..."), "LOST_BOOKSHELF", RecipeType.ENHANCED_CRAFTING_TABLE,
+				new ItemStack[] {new ItemStack(Material.BOOKSHELF), null, new ItemStack(Material.BOOKSHELF), SlimefunItems.MAGIC_LUMP_3, SlimefunItems.MAGICAL_BOOK_COVER, SlimefunItems.MAGIC_LUMP_3, new ItemStack(Material.BOOKSHELF), null, new ItemStack(Material.BOOKSHELF)}, new CustomItem(new CustomItem(new MaterialData(Material.BOOKSHELF), "Â§dLost Bookshelf", "", "Â§rScrambled Parts of an", "Â§rancient Library..."), 2))
 				.register();
 				
-				new SlimefunItem(category, new CustomItem(new MaterialData(Material.WORKBENCH), "§dLost Librarian's Desk", "", "§rBasically like a Lost Librarian"), "LOST_LIBRARIANS_DESK", RecipeType.ENHANCED_CRAFTING_TABLE,
+				new SlimefunItem(category, new CustomItem(new MaterialData(Material.CRAFTING_TABLE), "Â§dLost Librarian's Desk", "", "Â§rBasically like a Lost Librarian"), "LOST_LIBRARIANS_DESK", RecipeType.ENHANCED_CRAFTING_TABLE,
 				new ItemStack[] {SlimefunItem.getItem("LOST_BOOKSHELF"), null, SlimefunItem.getItem("LOST_BOOKSHELF"), null, SlimefunItems.TALISMAN, null, SlimefunItem.getItem("LOST_BOOKSHELF"), null, SlimefunItem.getItem("LOST_BOOKSHELF")})
 				.register(new ItemInteractionHandler() {
 					

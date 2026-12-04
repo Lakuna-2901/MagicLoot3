@@ -130,6 +130,7 @@ public class MagicLoot {
 
 	private static void loadBuilding(String name) {
 		InputStream stream = MagicLoot.class.getResourceAsStream("buildings/" + name + ".schematic");
+		if (stream == null) return;
 	    OutputStream out = null;
 	    int read;
 	    byte[] buffer = new byte[4096];
@@ -142,8 +143,8 @@ public class MagicLoot {
 	        e1.printStackTrace();
 	    } finally {
 	        try {
-				stream.close();
-				out.close();
+				if (stream != null) stream.close();
+				if (out != null) out.close();
 			} catch (IOException e) {
 			}
 	    }
@@ -297,6 +298,9 @@ public class MagicLoot {
 	
 	public static void loadRuin(String name) {
 		InputStream stream = MagicLoot.class.getResourceAsStream("schematics/" + name + ".schematic");
+		// The original NPE'd here on fresh installs: "Tent" is requested but no
+		// Tent.schematic exists in the source tree. Skip missing resources instead.
+		if (stream == null) return;
 	    OutputStream out = null;
 	    int read;
 	    byte[] buffer = new byte[4096];
@@ -309,8 +313,8 @@ public class MagicLoot {
 	        e1.printStackTrace();
 	    } finally {
 	        try {
-				stream.close();
-				out.close();
+				if (stream != null) stream.close();
+				if (out != null) out.close();
 			} catch (IOException e) {
 			}
 	    }

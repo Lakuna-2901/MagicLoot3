@@ -1,5 +1,6 @@
 name: MagicLoot
-version: 3.0
+version: 3.0-lakuna.1
+api-version: '1.21'
 author: mrCookieSlime
 website: http://dev.bukkit.org/profiles/mrCookieSlime/bukkit-plugins/
 

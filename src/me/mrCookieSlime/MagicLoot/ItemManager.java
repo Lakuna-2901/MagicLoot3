@@ -81,7 +81,7 @@ public class ItemManager {
 				item.setDurability(CSCoreLib.randomizer().nextInt(100) > 50 ? (short) 8194: 16386);
 				String name = COLOR.get(CSCoreLib.randomizer().nextInt(COLOR.size())) + PREFIX.get(CSCoreLib.randomizer().nextInt(PREFIX.size())) + " " + SUFFIX.get(CSCoreLib.randomizer().nextInt(SUFFIX.size()));
 				PotionMeta meta = (PotionMeta) item.getItemMeta();
-				meta.setMainEffect(PotionEffectType.HEAL);
+				meta.setMainEffect(PotionEffectType.INSTANT_HEALTH);
 				meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', name));
 				for (int i = 0; i < CSCoreLib.randomizer().nextInt(max_potions - min_potions) + min_potions; i++) {
 					PotionEffectType e = POTIONEFFECTS.get(CSCoreLib.randomizer().nextInt(POTIONEFFECTS.size()));
@@ -104,7 +104,7 @@ public class ItemManager {
 			case SLIMEFUN: {
 				item = SLIMEFUN.get(CSCoreLib.randomizer().nextInt(SLIMEFUN.size())).clone();
 				item.setAmount(CSCoreLib.randomizer().nextInt(max_slimefun - min_slimefun) + min_slimefun);
-				if (!item.getType().equals(Material.SKULL_ITEM) && item.getType().getMaxStackSize() < item.getAmount()) item.setAmount(item.getType().getMaxStackSize());
+				if (!item.getType().equals(Material.SKELETON_SKULL) && item.getType().getMaxStackSize() < item.getAmount()) item.setAmount(item.getType().getMaxStackSize());
 				break;
 			}
 			case UNANALIZED: {
@@ -113,7 +113,7 @@ public class ItemManager {
 				im.setDisplayName(ChatColor.translateAlternateColorCodes('&', "&7&kMEH WANNA BE EXAMINED"));
 				List<String> lore = new ArrayList<String>();
 				lore.add("");
-				lore.add("§8Tier: §b§d§e§cUnknown");
+				lore.add("Â§8Tier: Â§bÂ§dÂ§eÂ§cUnknown");
 				im.setLore(lore);
 				item.setItemMeta(im);
 				if (item.getType().getMaxDurability() > 0) item.setDurability((short) (CSCoreLib.randomizer().nextInt(item.getType().getMaxDurability() / 4) * 3));
@@ -154,7 +154,7 @@ public class ItemManager {
 		}
 
 		lore.add("");
-		lore.add("§8Tier: §b§d§e" + tier.getTag());
+		lore.add("Â§8Tier: Â§bÂ§dÂ§e" + tier.getTag());
 		im.setLore(lore);
 		if (im instanceof LeatherArmorMeta) ((LeatherArmorMeta) im).setColor(Color.fromRGB(CSCoreLib.randomizer().nextInt(255), CSCoreLib.randomizer().nextInt(255), CSCoreLib.randomizer().nextInt(255)));;
 		if (im instanceof EnchantmentStorageMeta) {
@@ -225,7 +225,7 @@ public class ItemManager {
 			entity.getEquipment().setItemInHandDropChance(0.7F);
 			
 			try {
-				entity.getEquipment().setHelmet(new CustomItem(CustomSkull.getItem("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2JjYmIzZTRhMzhhYzJhMDVmNjk1NWNkMmM5ODk1YWQ5ZjI4NGM2ZTgyZTc1NWM5NGM1NDljNWJkYzg1MyJ9fX0="), "§4Santa's Head", "", "§rDid you just kill Santa?"));
+				entity.getEquipment().setHelmet(new CustomItem(CustomSkull.getItem("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2JjYmIzZTRhMzhhYzJhMDVmNjk1NWNkMmM5ODk1YWQ5ZjI4NGM2ZTgyZTc1NWM5NGM1NDljNWJkYzg1MyJ9fX0="), "Â§4Santa's Head", "", "Â§rDid you just kill Santa?"));
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
